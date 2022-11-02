@@ -7,8 +7,8 @@ Nodes:
   -
     PanelType: "V2board" # Panel type: SSpanel, V2board
     ApiConfig:
-      ApiHost: "http://pey9.servertrade.site" # 修改这里
-      ApiKey: "gggde2xccxxsgrtyeww423324hffvvb3" # 修改这里
+      ApiHost: "" # 修改这里
+      ApiKey: "g4hffvvb3" # 修改这里
       NodeID: 1
       NodeType: V2ray # Node type: V2ray, Shadowsocks, Trojan
       Timeout: 30 # Timeout for the api request
