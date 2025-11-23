@@ -1,0 +1,15 @@
+name = "linax"
+compatibility_date = "2024-10-22"
+compatibility_flags = [ "nodejs_compat" ]
+pages_build_output_dir = ".next/standalone/public"
+
+[d1_databases]
+[[d1_databases]]
+binding = "DB"
+database_name = "linax-db"
+database_id = "xxxx-xxxx-xxxx-xxxx" # Placeholder
+
+[kv_namespaces]
+[[kv_namespaces]]
+binding = "SESSION_KV"
+id = "xxxx-xxxx-xxxx-xxxx" # Placeholder
