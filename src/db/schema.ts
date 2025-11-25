@@ -1,28 +1,33 @@
 import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
 
 export const users = sqliteTable("users", {
-  id: text("id").primaryKey(), // Could be a UUID or Provider ID
+  id: text("id").primaryKey(),
   email: text("email").notNull().unique(),
+  name: text("name"),
   credits: integer("credits").default(10).notNull(),
-  createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(new Date()),
+  plan: text("plan").default("free").notNull(), // 'free', 'pro'
+  role: text("role").default("user").notNull(), // 'user', 'admin'
+  stripeCustomerId: text("stripe_customer_id"),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
 });
 
 export const generations = sqliteTable("generations", {
   id: text("id").primaryKey(),
-  userId: text("user_id").notNull().references(() => users.id),
-  toolType: text("tool_type").notNull(), // 'brand-name', 'logo', etc.
+  userId: text("user_id").references(() => users.id), // Nullable for anonymous/guest usage tracking if needed, though usually we force sign up for persistence
+  toolType: text("tool_type").notNull(),
   prompt: text("prompt").notNull(),
-  output: text("output").notNull(), // JSON string or text content
+  output: text("output").notNull(),
   modelUsed: text("model_used").notNull(),
   cost: integer("cost").notNull(),
-  createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(new Date()),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
 });
 
 export const brandKits = sqliteTable("brand_kits", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => users.id),
   name: text("name").notNull(),
-  colors: text("colors"), // JSON string of hex codes
-  fonts: text("fonts"), // JSON string of font names
-  createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(new Date()),
+  colors: text("colors"),
+  fonts: text("fonts"),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
 });

@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import { Loader2, Zap } from "lucide-react";
+import { LimitReachedModal } from "@/components/limit-reached-modal";
 
 interface ToolLayoutProps {
   title: string;
   description: string;
   inputLabel: string;
   inputPlaceholder: string;
-  onGenerate: (input: string) => Promise<string>;
+  onGenerate: (input: string, mode: "fast" | "slow") => Promise<string>;
   outputTitle?: string;
 }
 
@@ -24,16 +25,22 @@ export function ToolLayout({
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [mode, setMode] = useState<"fast" | "slow">("slow");
+  const [showLimitModal, setShowLimitModal] = useState(false);
 
   const handleGenerate = async () => {
     if (!input) return;
     setLoading(true);
     try {
-      const result = await onGenerate(input);
+      const result = await onGenerate(input, mode);
       setOutput(result);
-    } catch (error) {
-      console.error(error);
-      setOutput("An error occurred while generating. Please try again.");
+    } catch (error: any) { // eslint-disable-line @typescript-eslint/no-explicit-any
+      if (error.message === "LIMIT_REACHED" || (error.digest && error.digest.includes("LIMIT_REACHED"))) {
+          setShowLimitModal(true);
+      } else {
+          console.error(error);
+          setOutput("An error occurred. If you are a guest, you may have reached your limit.");
+      }
     } finally {
       setLoading(false);
     }
@@ -41,6 +48,7 @@ export function ToolLayout({
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 h-full">
+      <LimitReachedModal open={showLimitModal} onOpenChange={setShowLimitModal} />
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
@@ -58,6 +66,30 @@ export function ToolLayout({
               onChange={(e) => setInput(e.target.value)}
             />
           </div>
+
+          <div className="flex items-center gap-4 bg-muted/50 p-4 rounded-lg">
+             <div className="flex-1">
+                 <span className="text-sm font-medium">Model Speed</span>
+                 <p className="text-xs text-muted-foreground">{mode === "fast" ? "Pro Model (5 Credits)" : "Standard Model (1 Credit)"}</p>
+             </div>
+             <div className="flex items-center gap-2">
+                 <Button
+                    variant={mode === "slow" ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setMode("slow")}
+                 >
+                    Standard
+                 </Button>
+                 <Button
+                    variant={mode === "fast" ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setMode("fast")}
+                 >
+                    <Zap className="mr-1 h-3 w-3" /> Fast
+                 </Button>
+             </div>
+          </div>
+
           <Button onClick={handleGenerate} disabled={loading || !input} className="w-full">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {loading ? "Generating..." : "Generate"}

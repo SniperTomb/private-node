@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LayoutDashboard, Type, MessageSquare, Share2, Globe, Image as ImageIcon, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LogIn } from "lucide-react";
 
 const tools = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -48,9 +49,14 @@ export function Sidebar() {
           <ThemeToggle />
         </div>
         <div className="rounded-lg border p-4">
-          <h3 className="font-semibold">Credits</h3>
+          <div className="flex justify-between items-start mb-2">
+             <h3 className="font-semibold">Credits</h3>
+             <Link href="/login" className="text-xs underline text-muted-foreground flex items-center gap-1 hover:text-primary">
+                <LogIn className="h-3 w-3" /> Sign In
+             </Link>
+          </div>
           <div className="mt-2 text-2xl font-bold">10</div>
-          <p className="text-xs text-muted-foreground">Standard Plan</p>
+          <p className="text-xs text-muted-foreground">Guest (Limited)</p>
         </div>
       </div>
     </div>
