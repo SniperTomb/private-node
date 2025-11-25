@@ -9,6 +9,7 @@ export const users = sqliteTable("users", {
   plan: text("plan").default("free").notNull(), // 'free', 'pro'
   role: text("role").default("user").notNull(), // 'user', 'admin'
   stripeCustomerId: text("stripe_customer_id"),
+  preferences: text("preferences"), // JSON string
   createdAt: integer("created_at", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
 });
 

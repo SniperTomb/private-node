@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { LayoutDashboard, Type, MessageSquare, Share2, Globe, Image as ImageIcon, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { LogIn } from "lucide-react";
+import { LogIn, Settings } from "lucide-react";
 
 const tools = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Settings", href: "/settings", icon: Settings },
   { name: "Brand Name Gen", href: "/tools/brand-name", icon: Type },
   { name: "Slogan Generator", href: "/tools/slogan", icon: MessageSquare },
   { name: "Social Media Post", href: "/tools/social-post", icon: Share2 },
@@ -17,16 +18,22 @@ const tools = [
   { name: "Brand Kit Editor", href: "/tools/brand-kit", icon: Palette },
 ];
 
-export function Sidebar() {
+export function Sidebar({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname();
 
+  const containerClasses = mobile
+    ? "flex h-full flex-col justify-between bg-background p-4"
+    : "flex h-screen flex-col justify-between border-r bg-background p-4 w-64 hidden md:flex fixed left-0 top-0";
+
   return (
-    <div className="flex h-screen flex-col justify-between border-r bg-background p-4 w-64 hidden md:flex fixed left-0 top-0">
+    <div className={containerClasses}>
       <div className="space-y-4">
-        <div className="flex items-center gap-2 px-2">
-          <div className="h-8 w-8 rounded bg-primary" />
-          <h1 className="text-xl font-bold tracking-tight">LINAX</h1>
-        </div>
+        {!mobile && (
+            <div className="flex items-center gap-2 px-2">
+            <div className="h-8 w-8 rounded bg-primary" />
+            <h1 className="text-xl font-bold tracking-tight">LINAX</h1>
+            </div>
+        )}
         <div className="space-y-1">
             {tools.map((tool) => (
                 <Link
